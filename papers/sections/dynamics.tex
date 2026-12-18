@@ -132,6 +132,117 @@ $\operatorname{Hom}^{-1}_{\mathcal D}(G,T^{-1}G)\ne0$ である．
 切断次数は $1$ であり，\eqref{eq:dyn-orbit} を適用できる．
 \end{proof}
 
+\begin{theorem}[整三次曲線と一回の逆反復]\label{cor:once}
+幾何学的整な平面三次曲線 $D$ 上で $H=\mathcal O_D(1)$ とし，$L$ を次数 $b$ の
+階数一捩れなし層とする．$3\le b\le12$ とする．
+命題\ref{prop:line}と同じく乗法の核から作る $(3,b,2b-3)$ 型の
+ポテンシャルを考える．特に $b=4$ では定理\ref{thm:cubic}の行列が全て含まれる．
+矢の順を $(y,z,x)$，
+頂点の順を元の $(1,2,0)$ に取り直し，$x$ を切断する．
+新しい番号で $P_i=Be_i,\ I_j=(e_j B)^\vee,\ G_i=F P_i$ とおく．
+この順序に対応する積 $T$ に対し，
+\[
+ \dim_k\Hom^{-1}_{\mathcal D}(G,T^{-1}G)=
+ \begin{cases}
+ 0 & (L\text{ が直線束}),\\
+ 3 & (L\text{ が局所自由でない}).
+ \end{cases}
+\]
+従ってこの一つの次数の消滅が正則性と同値である．非零の場合も，
+負次数の射は全て
+$\Hom^{-1}_{\mathcal D}(G_2,T^{-1}G_0)\simeq\Ext^1_B(I_2,P_0)$
+に集中する．
+\end{theorem}
+\begin{proof}
+体は代数閉としてよい．直線束の場合は命題\ref{prop:line}で正則なので
+三辺それぞれの巡回微分は独立で，定理\ref{thm:orbit}から結論を得る．
+
+以下，非局所自由とする．第\ref{sec:cubic}節の正規化の議論により
+$L=\nu_*\mathcal O_{\mathbb P^1}(b-1)$ である．$X=H^0(H)$，
+$Y=H^0(L)$ とし，$Y$ の基底を $1,r,\ldots,r^{b-1}$ と取る．乗法の核を
+$Z^\vee\subset X\otimes Y$ と書く．$X$ の基底は節点と尖点で
+第\ref{sec:cubic}節と同じものを取る．記号 $[ij]=y_jx_i$ を用いると，
+両者に共通な
+\[
+ [1,j+1]-[2,j]\qquad(0\le j\le b-2)
+\]
+と次の関係が合わせて基底である．
+\[
+ \begin{array}{lll}
+ \text{節点} &[0,j]-[1,j-1]-[2,j+1] & (1\le j\le b-2),\\
+ \text{尖点} &[0,j+2]-[1,j]-\alpha[2,j] & (0\le j\le b-3,\ \alpha=0,1).
+ \end{array}
+\]
+実際，これらは積で消え，第一項で独立性が分かる．乗法は全射である．
+これは基底からも，次の二切断の議論からも分かる．
+
+$0\ne\xi\in X^\vee$ に対し，$\ker\xi$ の二切断を正規化に引き戻し，
+共通零因子の次数を $d$ とする．この二切断と $Y$ の積は，
+$H^0(\mathbb P^1,\mathcal O(b+2))$ の中で余次元 $d$ をもつ．
+実際，共通零因子を除けば基底点のない二切断の評価の核は
+$\mathcal O(d-3)$ で，$H^1(\mathcal O(b-1+d-3))=0$ である．
+$[\xi]$ が曲線外なら $d=0$，滑らかな点なら $d=1$，唯一の特異点なら
+$d=2$ である．これは二直線の共通零点の逆像で，特異点での重複度は
+節点の二枝で各一，尖点の一枝で二となる．曲線外の点を取れば全射性を得る．
+従って $\dim Z=2b-3$ であり，乗法の核を $\xi$ で縮約した
+$Z^\vee\to Y$ は，像の余次元が $d$ なので階数は $b-d$ となる．
+ここで像の余核は，三切断による積の像を二切断による積の像で割ったものである．
+従って三つの $x$ 微分は一次独立で，その張る空間 $R\subset Y\otimes Z$
+には射影的に高々一点しか階数一の元がない．
+判定のため定理\ref{thm:orbit}を適用する．
+
+$\mathbb S_B P_j=I_j$ と \eqref{eq:dyn-adj} から
+\[
+ \operatorname{RHom}_{\mathcal D}(G_j,T^{-1}G_i)
+ \simeq \operatorname{RHom}_B(I_j,P_i)[2]\oplus(e_j B e_i)[-1].
+\]
+第一項は $M_1$ の始点 $i$，終点 $j$ の成分である．
+まず $\Hom_B(I_j,P_i)=0$ を確認する．移動順で書いて
+$V=(Y\otimes Z)/R$ とする．$R$ に階数一の元があればその二因子の
+方向を避けるように $0\ne y\in Y,\ 0\ne z\in Z$ を選ぶ．
+$y$ を先に付けると $P_1$ は $P_0$ に埋め込まれ，
+$z$ を後に付けると $e_1 B$ が $e_2 B$ に埋め込まれる．
+$P_2$ と $e_0 B$ にも非零の長さ二の道で同じことができる．
+双対を取って，各 $I_j$ は $I_2$ の商である．
+
+そこで $I_2=(V^\vee,Z^\vee,k)$ から $P_0=(k,Y,V)$ への射を考え，
+中央の写像を $g\colon Z^\vee\to Y$ とする．
+$0\ne w\in Z^\vee$ に対し $z\in\ker w$ との可換性より
+$g(w)\otimes z\in R$ である．$\dim\ker w=2b-4\ge2$ なので，$g(w)\ne0$ なら $R$ に
+階数一の元からなる射影直線が生じる．従って $g(w)=0$ である．
+両端の写像も矢との可換性から零になる．これで次数 $-2$ は消えた．
+
+行を $i$，列を $j$ とする．単純加群の Euler 行列を
+$U=\left(\begin{smallmatrix}1&-b&3\\0&1&-(2b-3)\\0&0&1\end{smallmatrix}\right)$
+とすると，射影と入射の次元ベクトルを列に並べた行列はそれぞれ
+$U^{-\mathsf T},U^{-1}$ なので，
+$\bigl(\chi_B(I_j,P_i)\bigr)_{ij}=U^{-1}U^{\mathsf T}U^{-1}$ である．
+一方，$\dim_k\Ext^2_B(I_j,P_i)$ は \eqref{eq:dyn-weight} により
+長さ $3+j-i$ の道の次元である．そこで $b=3,\ldots,12$ と上の三つの関係の組の各々で
+第\ref{sec:cubic}節の単元消去を九成分に施す．全ての場合で
+\[
+ \bigl(\dim_k\Ext^2_B(I_j,P_i)\bigr)_{ij}-U^{-1}U^{\mathsf T}U^{-1}
+ =\begin{pmatrix}0&0&3\\0&0&0\\0&0&0\end{pmatrix}
+\]
+を得る（\texttt{code/boundary.py} の \texttt{check\_family}）．
+例えば $b=4$ では差を取る二行列はそれぞれ
+\[
+ \bigl(\dim_k\Ext^2_B(I_j,P_i)\bigr)_{ij}=
+ \begin{pmatrix}36&63&227\\11&20&72\\3&7&27\end{pmatrix},
+ \qquad
+ \bigl(\chi_B(I_j,P_i)\bigr)_{ij}=
+ \begin{pmatrix}36&63&224\\11&20&72\\3&7&27\end{pmatrix}.
+\]
+となる．$\Hom_B(I_j,P_i)=0$ を示したので，
+この差が $\Ext^1$ の次元行列である．これで結論を得る．
+\end{proof}
+
+\begin{conjecture}
+定理\ref{cor:once}は全ての $b\ge3$ で成立する．
+\end{conjecture}
+直線束の場合と，非局所自由な場合の $\Hom_B(I_j,P_i)=0$ までは
+上限なしで示した．上限を使ったのは最後の九成分の有限計算だけである．
+
 \subsection{複雑度とエントロピーの最小正値}
 
 頂点単純対象の類の張る格子上で，$B$ と $\Gamma$ の Euler 形式の行列は
