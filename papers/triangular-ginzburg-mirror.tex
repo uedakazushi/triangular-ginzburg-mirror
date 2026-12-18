@@ -1,0 +1,194 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+% 標準の TeX Live / MacTeX の LuaTeX-ja と和文フォントを使う。
+% 個人のホームディレクトリやOS固有のフォントパスは指定しない。
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+
+
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\im}{im}
+\title{一穴トーラスの三角形と Ginzburg 正則性\\
+ \large 三角箙のポテンシャル，平面三次曲線，球面捻り}
+\author{}
+\date{2026年12月18日\quad v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+一穴トーラス上の三つの原始円の交点を矢とし，穴を避ける三角形の積を
+ポテンシャルとする．巡回行列式を $a,b,c>0$ とすると，階数一局所系を
+任意に選んでも，Ginzburg 正則性は $a^2+b^2+c^2\le abc$ と同値である．
+証明の要点は，一つの逆捻りで三角形の積を関係空間に変換し，その後の
+全ての角度差を二次漸化式で制御することである．
+三角形の添字を格子の商の半群で書き，$(3,4,5)$ 型で十五項の族を得る．
+この場合，最大小行列式が幾何学的整な平面三次曲線を定める範囲で，
+正則性を余核の局所自由性により判定する．
+また頂点単純対象に沿う三つの球面捻りの積について，正則性の反復判定と
+圏論的エントロピーの公式を与える．
+\end{abstract}
+
+\section{序論}\label{sec:intro}
+\subsection{問題}
+体 $k$ 上の有向箙
+\[
+ Q(a,b,c)\colon\quad 0\xrightarrow{x_1,\ldots,x_a}1
+ \xrightarrow{y_1,\ldots,y_b}2\xrightarrow{z_1,\ldots,z_c}0
+\]
+を考える．矢の添字は剰余類を使う場合には $0$ から始める．
+道を右から合成し，三次ポテンシャルは $z_l y_j x_i$ の巡回類の線形結合とする．
+非完備 Ginzburg dg 代数 $\Gamma(Q,W)$ は通常矢のほかに
+逆矢 $\alpha^*$ と各頂点のループ $t_i$ をそれぞれ次数 $-1,-2$ にもち，
+$d\alpha=0,\ d\alpha^*=\partial_\alpha W,\
+dt_i=e_i\sum_\alpha[\alpha,\alpha^*]e_i$ とする．
+$\partial_\alpha$ は巡回語を $\alpha$ の各出現で切り，その文字を除いた道の和である．
+$H^0\Gamma$ が Jacobian 代数で，$H^{<0}\Gamma=0$ のとき $W$ を
+Ginzburg 正則と呼ぶ．
+\[
+ C=C(a,b,c)=a^2+b^2+c^2-abc
+\]
+と置く．公開稿 \cite[定理1.1]{TG} は，任意の体上で正則例が存在するための
+必要十分条件を $C\le0,\ C\ne-2$ とした．本稿の問題は，幾何的な構成で
+与えられた個々の係数について何が言えるかである．
+
+Xie--Li \cite[(1.2), Theorems 3, 7]{XL} の Morse--Bott ファイブレーションは
+トーラスの一次ホモロジーの傾きを入力とする．同論文の隣り合う核は
+円に沿って交わるため，clean intersection の Euler 数は零である．
+一方，三角箙の頂点単純対象間の Euler 数は符号を除いて $a,b,c$ である．
+そこで傾きを別の曲面上の交点と三角形の計算に使う．この操作は
+元の六次元多様体の深谷圏への埋込みを与えるものではない．
+とくに本稿の例 $(2,1),(-1,1),(-1,-3)$ は向きを除き同論文の
+成分に関する制限を満たすが，以下では一般の原始類を許す．
+
+\subsection{主結果}
+\begin{theorem}\label{thm:torus}
+一穴トーラスの平行な線場と，第\ref{sec:helix}節の完全円・二重被覆の規約を取る．
+原始ベクトル $p,q,r$ について
+$(\det(p,q),\det(q,r),\det(r,p))=(a,b,c)$ は全て正とする．
+各円に任意の階数一局所系を載せ，
+$HF^1(P,Q)\otimes HF^1(Q,R)\to HF^2(P,R)$ を三次テンソルと見て得る
+ポテンシャルは，$C\le0$ のとき，かつそのときに限り正則である．
+
+従って正則なこの構成が可能な数値型は次の条件で尽くされる．
+$g=\gcd(a,b,c)$ として，$C\le0$，$a/g,b/g,c/g$ が二つずつ互いに素，
+さらに $g$ が偶数ならこれらのちょうど一つが偶数である．
+\end{theorem}
+
+三円の局所系は二円ずつなら代数閉包上で同時に自明化できる．
+これにより傾きから消滅が従う一方，三つの円が囲む三角形の重みには
+一つのパラメーターが残る．命題\ref{prop:formula}でその具体的な有限和を与える．
+$(3,4,5)$ 型ではこの族の基底変換による分類に，節点三次曲線と
+その上の次数 $4$ の直線束が現れる．
+定理\ref{thm:cubic}と定理\ref{thm:nodal}は，この例を最大小行列式で
+定義した部分の判定と分類の中に位置づける．
+また三次元 Calabi--Yau 完成での球面捻りの積について，
+定理\ref{thm:orbit}で各反復の射複体を求め，定理\ref{thm:entropy}で
+正則なときの複雑度を評価する．正のエントロピーを最小にする型は
+代数的には $(3,4,4)$，原始円の構成では $(3,4,5)$ である
+（それぞれ変異と置換を除く）．
+
+\subsection{先行研究との関係}
+Lekili--Perutz \cite{LPsign,LP} による一穴トーラスの計算と節点三次曲線との
+ミラー対称性，大川--植田 \cite{OU} の球面 helix，Keller \cite{Keller}
+の Calabi--Yau 完成を用いる．円の変異で得る有向代数の関係を
+元の三角形の積に戻す点が重要である．
+Futaki--Ueda \cite[Lemma 4.5, Theorem 4.6]{FU} はトーラス上の整合的な
+dimer から消滅サイクルとその懸垂を構成した．本稿では三角形が補領域をなすことを
+要求せず，多重に巻く辺も含めて数える．三つの円が生成する有向部分とその
+代数的完成を扱い，懸垂の wrapped 圏全体の同定は扱わない．
+
+Chan--Nyman \cite[Theorems 1.1--1.2, \S10]{CN} は楕円曲線上の三周期 helix
+と指数増大する正則代数を研究した．滑らかな楕円曲線による $(3,4,5)$ 型の存在は
+\cite[\S1.1]{TG} でも説明されている．本稿の一穴トーラスからの構成では
+体を問わない明示的な族を与え，\cite[定理8.1]{TG} の例との差を縮約の階数で示す．
+三次曲線上の層のパラメーターには古典的な記述がある．特に標数零で
+Freiermuth--Trautmann \cite[\S6.1, Corollary 6.4]{FT} は
+Hilbert 多項式 $3m+1$ の安定層のモジュライを普遍三次曲線と同定している．
+本稿の余核を $-1$ 捻るとこの多項式となる．ここで問題にするのは，
+その層の性質が三角箙の全重みにわたる正則性をどう決めるかである．
+
+\input{sections/helix}
+\input{sections/triangles}
+\input{sections/cubic}
+\input{sections/dynamics}
+\input{sections/arithmetic}
+
+\section{残る問題}
+第一に，最大小行列式が可約または非被約三次曲線を定めるときに，
+曲線上の多重次数を含む正則性判定を求めたい．最大小行列式の零点が
+有限な一般のテンソルは別の問題である．第二に，原始円の模型が許さない
+$(3,4,4)$ 型の正則テンソルが，高種数曲面の三つの消滅サイクルから得られるかを問う．
+第三に，定理\ref{thm:entropy}の値を実現する六次元のシンプレクティック写像の
+構成には，懸垂で得られる三球面と球面捻りの同定に加えて，
+どの部分圏上でエントロピーを測るかを指定する必要がある．
+
+\begin{thebibliography}{99}
+\bibitem{TG} \emph{三角箙における Ginzburg 正則ポテンシャルの存在分類}，
+v1.1，\href{https://github.com/nonyan/triangular-ginzburg-classification/tree/v1.1}
+{nonyan/triangular-ginzburg-classification}，\texttt{paper/article\_ja.tex}．
+\bibitem{LP} Y. Lekili and T. Perutz, \emph{Arithmetic mirror symmetry for the 2-torus},
+\href{https://arxiv.org/abs/1211.4632}{arXiv:1211.4632}.
+\bibitem{LPsign} Y. Lekili and T. Perutz, \emph{Fukaya categories of the torus and Dehn surgery},
+\href{https://arxiv.org/abs/1102.3160}{arXiv:1102.3160}.
+\bibitem{OU} S. Okawa and K. Ueda, \emph{AS-regular algebras from acyclic spherical helices},
+\href{https://arxiv.org/abs/2007.07620}{arXiv:2007.07620}.
+\bibitem{Keller} B. Keller, \emph{Deformed Calabi--Yau completions},
+\href{https://arxiv.org/abs/0908.3499}{arXiv:0908.3499}.
+\bibitem{XL} B. Xie and Y. Li, \emph{Plumbings of lens spaces and crepant resolutions of compound $A_n$ singularities},
+\href{https://arxiv.org/abs/2511.22837v2}{arXiv:2511.22837v2}.
+\bibitem{FU} M. Futaki and K. Ueda, \emph{Exact Lefschetz fibrations associated with dimer models},
+\href{https://arxiv.org/abs/0912.1656}{arXiv:0912.1656}.
+\bibitem{CN} D. Chan and A. Nyman, \emph{Three-periodic helices on elliptic curves and their associated regular algebras},
+\href{https://arxiv.org/abs/2604.21900}{arXiv:2604.21900}.
+\bibitem{FT} H.-G. Freiermuth and G. Trautmann, \emph{On the moduli scheme of stable sheaves supported on cubic space curves},
+\href{https://arxiv.org/abs/math/0204156}{arXiv:math/0204156}.
+\bibitem{BKcurve} I. Burban and B. Kreu{\ss}ler, \emph{Derived categories of irreducible projective curves of arithmetic genus one},
+\href{https://arxiv.org/abs/math/0503496}{arXiv:math/0503496}.
+\bibitem{BK} F. Barbacovi and J. Kim,
+\emph{Entropy of the composition of two spherical twists},
+\href{https://arxiv.org/abs/2107.06079}{arXiv:2107.06079}.
+\bibitem{DHKK} G. Dimitrov, F. Haiden, L. Katzarkov and M. Kontsevich,
+\emph{Dynamical systems and categories},
+\href{https://arxiv.org/abs/1307.8418}{arXiv:1307.8418}.
+\bibitem{FFO} Y.-W. Fan, L. Fu and G. Ouchi,
+\emph{Categorical polynomial entropy},
+\href{https://arxiv.org/abs/2003.14224v2}{arXiv:2003.14224v2}.
+\bibitem{HLS} D. Halpern-Leistner and I. Shipman,
+\emph{Autoequivalences of derived categories via geometric invariant theory},
+\href{https://arxiv.org/abs/1303.5531v2}{arXiv:1303.5531v2}.
+\bibitem{Han} Y. Han,
+\emph{Entropies of Serre functors for higher hereditary algebras},
+\href{https://arxiv.org/abs/2201.00302v3}{arXiv:2201.00302v3}.
+\bibitem{Kim} J. Kim,
+\emph{Computation of categorical entropy via spherical functors},
+\href{https://arxiv.org/abs/2102.08590v4}{arXiv:2102.08590v4}.
+\bibitem{STdyn} P. Seidel and R. P. Thomas,
+\emph{Braid group actions on derived categories of coherent sheaves},
+\href{https://arxiv.org/abs/math/0001043v2}{arXiv:math/0001043v2}.
+\end{thebibliography}
+\end{document}

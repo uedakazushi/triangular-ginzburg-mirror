@@ -1,0 +1,58 @@
+% !TeX root = ../triangular-ginzburg-mirror.tex
+\section{どの型を原始円で実現できるか}\label{sec:arithmetic}
+\begin{proposition}\label{prop:primitive}
+正整数 $a,b,c$ と $g=\gcd(a,b,c)$ に対し，次は同値である．
+\begin{enumerate}
+ \item 原始ベクトル $p,q,r\in\mathbb Z^2$ で
+ $\det(p,q)=a,\ \det(q,r)=b,\ \det(r,p)=c$ を満たすものがある．
+ \item $a/g,b/g,c/g$ は二つずつ互いに素であり，
+ $g$ が偶数のときはその三数のうちちょうど一つが偶数である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+共通の原始ベクトルを整数基底の第一項に取ると，それを含む二つの行列式の
+公約数は残りの行列式も割る．従って各対の最大公約数は $g$ である．
+$A=a/g,\ B=b/g,\ D=c/g$ と置き，
+$p=(1,0),q=(x,a),r=(y,-c)$ と書けば
+\[
+ Dx+Ay=-B,\quad \gcd(x,a)=\gcd(y,c)=1.
+\]
+$g$ が偶数なら $x,y$ は奇数で $A+B+D$ は偶数でなければならない．
+これが必要性である．
+
+逆に最初の方程式の整数解 $(x_0,y_0)$ を取る．
+$(x,y)=(x_0+Am,y_0-Dm)$ とする．$g$ を割らない素数について，
+$A$ を割れば $x$ は単元，$D$ を割れば $y$ は単元である．
+$g$ を割る奇素数では，$x,y$ の一方が定数になればその定数は非零であり，
+両者の零点は合わせて高々二剰余類なので避けられる．$2\mid g$ では
+仮定から $(1,1)$ が法 $2$ で解であり，解直線上でそれを選べる．
+中国剰余定理で $m$ を一つにまとめればよい．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:torus}の数値条件の証明]
+必要性は命題\ref{prop:primitive}と \cite[命題3.1]{TG} による．
+十分性は命題\ref{prop:primitive}で得た三つ組に第\ref{sec:helix}節を適用する．
+\end{proof}
+
+\begin{corollary}\label{cor:gap}
+定理\ref{thm:torus}に現れる型に限ると，定理\ref{thm:entropy}の
+正のエントロピーの最小値は $\log(6+\sqrt{35})$ で，これを与えるのは
+$(3,4,5)$ の変異軌道である．
+\end{corollary}
+\begin{proof}
+命題\ref{prop:primitive}の条件は置換と $c\mapsto ab-c$ で不変である．
+実際に各対の最大公約数が保たれ，$g$ が偶数なら
+$(ab-c)/g\equiv c/g\bmod2$ である．
+系\ref{cor:dyn-gap}のように $3\le a\le b\le c\le ab/2$ に簡約する．
+$(3,3,4),(3,4,4)$ はともに条件を満たさない．
+$a=3,b=4$ で $c=5,6$ のときそれぞれ $C=-10,-11$，
+$a=3,b\ge5$ なら $C\le9-b^2\le-16$，
+$a\ge4$ なら $C\le-16$ である．
+\eqref{eq:345} が最小値を実現する．
+\end{proof}
+
+\begin{remark}
+この差は六次元の任意の Weinstein 多様体での実現を制約するものではない．
+例えば $(3,4,4)$ を三つの単純閉曲線で表すには一穴トーラスの原始類では
+足りないが，高種数曲面や他の三次元 Calabi--Yau 圏での実現は別問題である．
+\end{remark}

@@ -1,0 +1,232 @@
+% !TeX root = ../triangular-ginzburg-mirror.tex
+\section{球面捻りの反復と正則性}\label{sec:dynamics}
+
+三つの球面捻りの積の作用を，頂点単純対象が生成する圏で調べる．
+反復ごとの次数分布が正則性を検出し，正則なときは複雑度の増大率も求まる．
+球面関手の捻りの分解は \cite[Theorem~4.14]{HLS} および
+\cite[式 (4)--(5)]{OU}，球面関手による圏論的エントロピーの比較は
+\cite[Theorems~1.6--1.7]{Kim}，二つの球面捻りの積は \cite{BK}，
+高次表現無限型代数の Serre 関手については \cite[Theorem~7]{Han} を参照されたい．
+ここでは三角箙について，反復ごとの複体と複雑度の両側評価を直接計算する．
+
+\subsection{切断と零切断関手}
+体 $k$ 上で道を右から合成し，左加群を用いる．
+$Q(a,b,c)$ の矢を順に $x_i\colon 0\to1$，$y_j\colon 1\to2$，
+$z_l\colon 2\to0$ と書く．三次ポテンシャル $W$ の
+$r_l=\partial_{z_l}W$ が一次独立と仮定する．
+正則ならばこれは自動的である \cite[補題2.3]{TG}．
+\[
+ B=k(Q\setminus\{z_l\}_l)/(r_1,\ldots,r_c),\qquad
+ \mathcal A=\operatorname{per} B,\qquad
+ \Theta=\mathbb S_B^{-1}[2],\qquad M_n=\Theta^n B\quad(n\geq0)
+\]
+とおく．ここで $\mathbb S_B$ は $\mathcal A$ の Serre 関手である．
+$B$ の単純加群の極小射影分解は，頂点 $2$ では長さ $0$，
+頂点 $1$ では長さ $1$，頂点 $0$ では
+\[
+ 0\longrightarrow (Be_2)^c\longrightarrow (Be_1)^a
+ \longrightarrow Be_0\longrightarrow E_0\longrightarrow 0
+\]
+である．実際，$(Be_1)^a\to Be_0$ は $x_i$ による右乗法で，その核は関係 $r_l$ が
+与える頂点 $2$ に台をもつ $c$ 次元の空間である．
+従って $\mathcal A=D^b(B\text{-}\mathrm{mod})$ であり，
+頂点単純加群 $(E_0,E_1,E_2)$ はこの順で充満例外列をなす．
+
+$\Gamma$ を非完備 Ginzburg dg 代数とする．
+Keller の定理 \cite[Theorems~4.8, 6.10]{Keller} により
+\[
+ \Gamma\simeq\Pi_3(B)=T_B(\theta),\qquad
+ \theta\otimes_B^{\mathbf L} -\simeq\Theta,
+\]
+ただし $\theta$ は逆双対化双加群を $2$ だけシフトしたものの
+cofibrant な模型であり，テンソル次数 $n$ の部分は左 $B$ 加群として $M_n$ である．
+この同定において切断次数は
+\[
+ \deg_{\mathrm{cut}}(x,y,z^*)=0,\qquad
+ \deg_{\mathrm{cut}}(z,x^*,y^*,t_i)=1
+\]
+となる．実際，$x,y$ に $d z_l^*=r_l$ なる次数 $-1$ の矢を加えると
+$B$ の自由 dg 分解を得る．$z_l^*$ には前後から非自明な道を合成できず，
+$r_l$ が独立だからである．この分解の双対の生成元と頂点に由来する
+ループ $t_i$ がテンソル次数 $1$ をもつ
+\cite[Proposition~6.6 と Theorem~6.10 の証明]{Keller}．
+分解から $B$ への基底変換は各導来テンソル冪について擬同型を誘導する．
+従って，通常矢，逆矢，ループの重みをそれぞれ $1,2,3$ とすると，
+始点 $i$，終点 $j$，切断次数 $n$ の語の重みは
+\begin{equation}\label{eq:dyn-weight}
+ 3n+j-i
+\end{equation}
+である．これは各生成元で確かめればよい．特に全ての $M_n$ は非正次数にある．
+
+射影 $\Pi_3(B)\to B$ に沿う制限関手を $F$ と書き，
+\[
+ S_i=F E_i,\qquad G=F B,\qquad
+ \mathcal D=\operatorname{thick}(S_0,S_1,S_2)
+           =\operatorname{thick}(G)\subset D_{\mathrm{fd}}(\Gamma)
+\]
+とする．$\mathcal D$ は三つの単純対象で生成した直和因子に閉じた部分圏であり，
+全ての有限次元加群がこの部分圏に属するという仮定は置かない．
+
+\begin{theorem}[反復による判定]\label{thm:orbit}
+$r_l$ が一次独立ならば，$S_i$ は $3$ 次元球面対象であり，
+$T=T_{S_0}\circ T_{S_1}\circ T_{S_2}$ に対して，$n\geq1$ のとき
+\begin{equation}\label{eq:dyn-orbit}
+ \operatorname{RHom}_{\mathcal D}(G,T^{-n}G)
+ \simeq M_n\oplus M_{n-1}[-1]
+\end{equation}
+が $k$ 上の複体として成り立つ．特に $W$ が Ginzburg 正則であることと，
+全ての $n\geq1$ で左辺のコホモロジーが次数 $0,1$ に集中することは同値である．
+\end{theorem}
+
+\begin{proof}
+$F\colon\mathcal A\to\mathcal D$ の右随伴を $R$ とする．
+$\Pi=T_B(\theta)$ に対する左加群の分解
+\[
+ \Pi\otimes_B^{\mathbf L}\theta\longrightarrow\Pi\longrightarrow F B
+\]
+は右 $B$ 作用と可換である．$R=\operatorname{RHom}_{\Pi}(F B,-)$ を
+$FX$ 上で計算すると，正テンソル次数の作用が零なので
+\begin{equation}\label{eq:dyn-adj}
+ RF X\simeq X\oplus\Theta^{-1}X[-1]
+       =X\oplus\mathbb S_B X[-3].
+\end{equation}
+随伴の単位は第1項への包含である．これで $R$ が $\mathcal D$ 上
+$\mathcal A$ に値をとることも従う．例外性と Serre 双対性から
+$\operatorname{RHom}(S_i,S_i)\simeq k\oplus k[-3]$ であり，
+$\Pi$ の双加群としての $3$-Calabi--Yau 性が有限次元対象上の
+$3$-Calabi--Yau 双対性を与えるので，球面捻りは自己同値である
+\cite[Proposition~2.10]{STdyn}．
+
+ここで積の順序を確認する．$i<j$ なら半直交性と \eqref{eq:dyn-adj} により
+$\operatorname{RHom}(E_i,E_j)\to\operatorname{RHom}(S_i,S_j)$ は擬同型である．
+$Y_2=Y\in\mathcal D$，$X_2=RY$ とし，余単位 $FX_2\to Y_2$ から始める．
+$j=2,1,0$ の順に
+\[
+ P_j=E_j\otimes_k\operatorname{RHom}(E_j,X_j),\qquad
+ X_{j-1}=\operatorname{Cone}(P_j\to X_j),\qquad
+ Y_{j-1}=\operatorname{Cone}(FP_j\to FX_j\to Y_j)
+\]
+とおく．最後の錐は合成の錐を表す．
+八面体公理により $FX_{j-1}\to Y_{j-1}$ の錐は $FX_j\to Y_j$ の錐に同型である．
+各段階で $i\leq j$ に対する
+$\operatorname{RHom}(E_i,X_j)\to\operatorname{RHom}(S_i,Y_j)$ は擬同型である．
+初段では随伴性，帰納段では $i<j$ に対する上記の擬同型を $P_j$ に適用して
+三角の比較を行えばよい．ゆえに $Y_{j-1}\simeq T_{S_j}Y_j$ である．
+半直交性と充満性から $X_{-1}=0$ となり，
+$TY\simeq\operatorname{Cone}(FRY\to Y)$ を得る．
+
+$Y=FX$ のとき余単位の第1成分は恒等写像である．
+従って $TFX\simeq F\Theta^{-1}X$，特に $T^{-n}G\simeq FM_n$ となる．
+\eqref{eq:dyn-adj} によって \eqref{eq:dyn-orbit} が従う．
+$M_0=B$ と全ての $M_n$ の非正性から，次数集中の条件は
+$\bigoplus_{n\geq0} M_n$ の負コホモロジーの消滅と同値である．
+\end{proof}
+
+\begin{corollary}\label{cor:dyn-334}
+$(a,b,c)=(3,3,4)$ で $r_l$ が一次独立ならば
+$\operatorname{Hom}^{-1}_{\mathcal D}(G,T^{-1}G)\ne0$ である．
+\end{corollary}
+\begin{proof}
+\cite[定理4.1]{TG} の $H^{-1}(\Gamma)$ の非零成分は
+始点 $0$，終点 $2$，重み $5$ にある．\eqref{eq:dyn-weight} から
+切断次数は $1$ であり，\eqref{eq:dyn-orbit} を適用できる．
+\end{proof}
+
+\subsection{複雑度とエントロピーの最小正値}
+
+頂点単純対象の類の張る格子上で，$B$ と $\Gamma$ の Euler 形式の行列は
+それぞれ
+\[
+ U=\begin{pmatrix}1&-a&c\\0&1&-b\\0&0&1\end{pmatrix},\qquad
+ U-U^{\mathsf T}
+\]
+である．これは射影分解と \eqref{eq:dyn-adj} から従う．
+三つの類の独立性は各頂点でのコホモロジーの交代次元から分かる．
+$T_{S_i}$ は $v\mapsto v-\chi(S_i,v)[S_i]$ と作用するので，積をとると
+\[
+ [T]=U^{-1}U^{\mathsf T},\qquad
+ \det(uI-[T])=(u-1)\bigl(u^2-(2-C)u+1\bigr),\quad
+ C=a^2+b^2+c^2-abc.
+\]
+この数値計算だけでは \eqref{eq:dyn-orbit} の次数集中は従わない．
+
+\begin{theorem}\label{thm:entropy}
+正整数 $a,b,c$ と体 $k$ 上の Ginzburg 正則三次ポテンシャル $W$ に対し，
+$\mathcal D$ 上の上記の積 $T$ を考える．
+$C\leq0$ であり，$\lambda=(2-C+\sqrt{(2-C)^2-4})/2$ とおく．
+任意の $t\in\mathbb R$ で，両方の符号について
+\[
+ \delta_t(G,T^{\pm n}G)\asymp
+ \begin{cases}
+ n^2 & (C=0),\\
+ \lambda^n & (C<0)
+ \end{cases}
+ \qquad(n\to\infty).
+\]
+ここで $\delta_t$ は \cite[Definition~2.1]{DHKK} の複雑度で，
+$\asymp$ は正の定数倍による両側評価を表す．従って
+$h_t(T^{\pm1})=\log\lambda$ であり，圏論的多項式エントロピー
+\cite[Definition~2.4]{FFO} はそれぞれ $2,0$ である．
+\end{theorem}
+
+\begin{proof}
+$C\leq0$ は \cite[命題3.1]{TG} による．正則性により $M_n$ は
+次数 $0$ に集中する．$m_n=\dim_k H^0(M_n)$ とし，
+$H_{ij}(q)$ を始点 $i$，終点 $j$ の Jacobian 代数の道長による
+Hilbert 級数とすると，\eqref{eq:dyn-weight} より
+\[
+ m_n=\sum_{i,j=0}^2 [q^{3n+j-i}]H_{ij}(q).
+\]
+\cite[命題2.5]{TG} によれば $s=q^3$ として共通分母は
+$(1-s)(1-(2-C)s+s^2)$ であり，$H_{00}$ の分子は
+$1+(b^2-2)s+s^2$ である．$C<0$ では最小絶対値の $s$ の根は単根
+$\lambda^{-1}$ で，この分子の値は $(b^2-C)\lambda^{-1}>0$，
+$C=0$ では三重根 $1$ での値は $b^2>0$ である．
+各 $H_{ij}$ の分子の指数は $j-i$ に $3$ を法として合同なので，
+部分分数分解による上界と $H_{00}$ による下界から，
+$m_n$ は主張の右辺と同程度に増大する．
+
+任意の有限次元左 $B$ 加群 $N$ に対し，$t$ を固定すれば
+\[
+ \delta_t(G,FN)\asymp \dim_k N
+\]
+であり，定数は $N$ に依存しない．上界は組成列に $F$ を施し，
+各単純因子の複雑度を $\max_i\delta_t(G,S_i)$ で抑えることで得られる．
+下界には
+\[
+ d_t(Y)=\sum_p e^{-pt}\dim_k\operatorname{Hom}^p(G,Y)
+\]
+を用いる．これは直和について加法的で，三角の中項における値は両端の和以下，
+かつ $d_t(Y[j])=e^{jt}d_t(Y)$ である．従って
+$d_t(Y)\leq d_t(G)\delta_t(G,Y)$ である．
+\eqref{eq:dyn-adj} の第1項から $d_t(FN)\geq\dim_k N$ を得る．
+
+負方向では $T^{-n}G\simeq FM_n$ に適用する．正方向では
+$T^nG\simeq F\Theta^{-n}B$ に対し，$D=\operatorname{RHom}_k(-,k)$ とおくと
+\[
+ D\operatorname{RHom}_B(B,\Theta^{-n}B)
+ \simeq\operatorname{RHom}_B(\Theta^{-n}B,\mathbb S_B B)
+ \simeq M_{n-1}[2]\qquad(n\geq1).
+\]
+従って $\Theta^{-n}B$ は次数 $2$ にのみ $m_{n-1}$ 次元の
+コホモロジーをもつ．固定シフトは複雑度に定数倍しか寄与しないから
+両側評価を得る．エントロピーの結論は定義から従う．
+\end{proof}
+
+\begin{corollary}\label{cor:dyn-gap}
+正則三次ポテンシャルをもつ三角箙に対する定理\ref{thm:entropy}の
+エントロピーの最小正値は
+$\log((9+\sqrt{77})/2)$ である．これを達成する型は，
+置換と正整数を保つ数値変異で $(3,4,4)$ に移るものに限り，その全てで達成される．
+\end{corollary}
+\begin{proof}
+\cite[補題3.3]{TG} により $C$ を保って
+$3\leq a\leq b\leq c\leq ab/2$ とできる．
+$b=3$ なら $(3,3,3)$ または $(3,3,4)$ であり，前者では $C=0$，
+後者は \cite[定理4.1]{TG} により除外される．
+$b\geq4$ のとき $C$ はこの区間で $c$ について減少するから
+$C\leq a^2-(a-2)b^2$ である．$a=3$ なら高々 $-7$ で等号は
+$b=c=4$ のときに限り，$a\geq4$ なら高々 $(3-a)a^2\leq-16$ となる．
+$(3,4,4)$ と同じ軌道の各型では \cite[定理1.1]{TG} が任意の体上で
+正則例の存在を保証する．
+\end{proof}

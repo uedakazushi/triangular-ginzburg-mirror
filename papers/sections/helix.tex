@@ -1,0 +1,213 @@
+% !TeX root = ../triangular-ginzburg-mirror.tex
+\section{円の三つ組から切断代数へ}\label{sec:helix}
+\subsection{次数と球面捻り}
+$\Sigma=(\mathbb R^2/\mathbb Z^2)\setminus\{0\}$ に平行な線場を取り，
+各円には非自明な二重被覆を取り，階数一の $k$-局所系を許す．
+当面 $k$ は代数閉体とする．以下で使う一穴トーラスの事実を明記する．
+\begin{enumerate}
+\item 原始ベクトル $v$ に対し
+$L_v=\{x:\det(v,x)=1/2\bmod\mathbb Z\}$ を取る．
+標準面積形式の原始形式を $x\mapsto-x$ で平均すれば，
+この対合は各円上で向きを逆にするので全ての $L_v$ が同時に完全となる．
+端の近くでは原始形式を $(r^2/2-1/(2\pi))\,d\theta$ としてよい．
+実際，平坦な面積を $1$ に規格化すると Stokes の公式から周期が一致し，
+差の原始関数を切り落としてから平均すればよい．
+必要な有限個の円を含むところで端を切って完備化する．
+\item \cite[\S6.1, pp.~54--56]{LP} により，本質的単純閉曲線の完全代表は
+同じ原始類について完全同位を除き一意である．従って有限個ずつ上の円で計算できる．
+接線の角度の持ち上げを $\theta_X,\theta_Y$ とする．非平行なら
+\begin{equation}\label{eq:angles}
+ \dim HF^*(X,Y)=|\det(x,y)|,\quad
+ |X\to Y|=1+\lfloor(\theta_Y-\theta_X)/\pi\rfloor,\quad
+ \chi(X,Y)=-\det(x,y).
+\end{equation}
+ここで $x,y$ は次数から定まる向き付きの類である．全交点の次数が等しいため微分は零である．
+\item 局所系が自明なら同節の Dehn twist と球面捻りの同定により，$T_Y^{\pm1}X$ も次数付き単純閉曲線で表せる．
+$T_Y Y\simeq Y$ で，
+$[T_Y X]=x-\chi(Y,X)y$．これは交叉数の規約を含んでいる．
+$H_1$ 上の等式は Dehn twist の公式からも従う．
+\item 局所系が自明なこれらの対象が生成する圏は proper で Serre 関手は $[1]$ である．
+一つの説明は \cite[Theorem A(iii)]{LP} の節点三次曲線への埋込みである．
+整係数の準充満忠実性を体 $k$ に移すには，左辺の有限自由 Floer 複体と，
+右辺のベクトル束の有界複体間の有限アフィン被覆による平坦な \v Cech 模型を使う．
+節点三次曲線は $\mathbb Z$ 上平坦で，これらの複体の導来係数変更が各ファイバーの
+射複体を計算する．従って擬同型は係数変更後にも擬同型である．平面三次曲線は Gorenstein で双対化層が自明だから，
+完全複体上の Serre 双対はシフト $[1]$ で与えられる．圏同値の本質的全射性は必要ない．
+\end{enumerate}
+以後，$HF$ は分裂閉包を取った導来深谷圏での $\Hom$ にも用いる．
+$\chi$ については双線型性を使い，同じ文字で格子上の形式を記す．
+
+\begin{lemma}[二つずつの局所系の自明化]\label{lem:two}
+非平行な二円につけた階数一の局所系は，曲面全体のある階数一局所系との同時テンソル積で共に自明にできる．
+従ってこの二対象の間では \eqref{eq:angles}，Serre ペアリング，
+及び逆捻りの錐による円の記述をそのまま使える．
+\end{lemma}
+\begin{proof}
+二つの原始ベクトルは $\mathbb Z^2$ の有限指数部分格子の基底である．
+二つのホロノミーの逆数で指定したこの格子の指標は
+Smith 標準形と $k$ の代数閉性で $\mathbb Z^2$ に延長する．
+曲面上の指標とのテンソル積は各交点の射にそのファイバーの恒等写像を
+テンソルする厳密な自己同値である（\cite[Lemma 8.2 の証明]{LP}）．
+実際，多角形の境界のホロノミーは $1$ である．自明化して計算した
+逆捻りの錐を元に戻せば，同じ次数の円に再び階数一局所系を載せた対象を得る．
+ここで装飾した円についての $T_Y^{-1}X$ は
+$\operatorname{Cone}(X\to\operatorname{RHom}(X,Y)^\vee\otimes Y)[-1]$
+の記号とする．
+自己射上では階数一の係数の自己準同型は標準的に自明で，この操作は
+局所系を忘れた円のトレースを保つ．従って各対のペアリングには，
+各円について一度固定した同じトレースを使える．
+\end{proof}
+三円の局所系が一斉に自明化できる必要はない．合成との整合性には
+結合律と，二対象間でトレースを巡回できることを使う．
+
+\subsection{三角形の積が定める関係}
+原始ベクトル $p,q,r$ の巡回行列式を $a,b,c>0$ とし，対応する円を $P,Q,R$ とする．
+三つの偏角の差を巡回順に $(0,\pi)$ に取り，
+$\theta_P<\theta_Q<\theta_R<\theta_P+2\pi$ とする．
+\[
+ X=HF^1(P,Q),\qquad Y=HF^1(Q,R),\qquad Z=HF^2(P,R)^\vee .
+\]
+合成 $m:Y\otimes X\to Z^\vee$ をテンソル
+$W\in Z^\vee\otimes Y^\vee\otimes X^\vee$ として読む．
+従って三辺の矢空間は $X^\vee,Y^\vee,Z^\vee$ である．
+第三辺の矢は出力交点で添字付ける．
+
+\begin{lemma}\label{lem:cut}
+$d=ab-c>0$ とする．$U=T_Q^{-1}P$ と置くと，
+$(R,Q,U)$ の前向きの射は全て次数零に集中し，次元は順に
+$b,a$ および $d$（第一から第三）である．合成は全射で，
+\begin{equation}\label{eq:cut}
+ 0\to Z\xrightarrow{m^\vee}X^\vee\otimes Y^\vee
+   \longrightarrow HF^0(R,U)\to0
+\end{equation}
+が完全である．
+\end{lemma}
+\begin{proof}
+$u=p+a q$ であり，$HF^*(U,Q)=HF^*(P,Q)$ から
+$\theta_Q-\pi<\theta_U<\theta_Q$ である．従って
+$\theta_P<\theta_U<\theta_Q$．$\det(u,r)=d>0$ より
+$0<\theta_R-\theta_U<\pi$．これで次数と次元が従う．
+逆捻りの三角
+\[
+ X^\vee\otimes Q\longrightarrow U\longrightarrow P
+       \xrightarrow{\mathrm{coev}} X^\vee\otimes Q[1]
+\]
+に $HF^*(Q,-)$ を施す．
+$HF^0(Q,P)\to X^\vee\otimes HF^1(Q,Q)$ は Serre 双対で同型なので，
+左矢は $X^\vee\simeq HF^0(Q,U)$ を与える．
+同じ三角に $HF^*(R,-)$ を施せば，$HF^{-1}(R,P)=Z$，
+$HF^0(R,Q)=Y^\vee$ であるから \eqref{eq:cut} を得る．
+実際，最初の写像を $x\in X,y\in Y$ と対にすると，
+$z\in HF^{-1}(R,P)$ に対し $\operatorname{tr}(y x z)$
+になる．二つのペアリングに共に $R$ のトレースを用いれば，この等式は結合律である．合成の次数による一様な符号は $Z$ の同定に吸収する．
+よって像は第三辺での巡回微分の張る空間を因子交換したものである．
+\end{proof}
+
+\subsection{全ての前向きの射の消滅定理}
+ここから $C=a^2+b^2+c^2-abc\le0$ とする．この条件から
+$a,b,c\ge3$，また $ab>c,bc>a,ca>b$ が従う．例えば $a\le2$ では
+$C=a^2+(b-c)^2+(2-a)bc>0$ となる．
+
+\begin{lemma}\label{lem:angle}
+三つの円 $(E_0,E_1,E_2)$ の角度が狭義減少で幅 $\pi$ 未満とし，
+$\chi_{01}=A,\ \chi_{12}=B',\ \chi_{02}=D=AB'-c$，
+$A,B',c$ は $a,b,c$ の初めの二項を入れ替えてもよいものとする．
+\[
+ E_{i+3}=T_{E_{i+2}}^{-1}T_{E_{i+1}}^{-1}E_i[2]
+\]
+で前方へ延長すると，全ての $0\le i<j$ に対し $HF^*(E_i,E_j)$ は次数零に集中する．
+\end{lemma}
+\begin{proof}
+まず $x,y,z$ を連続する三項の類とし，
+$V=T_{E_1}^{-1}E_0[1]$ とする（添字を振り直した）．
+$v=Ay-x$ で，$HF^*(E_1,V)=HF^*(E_1,E_0)[1]$ は次数零にある．
+従って $\theta_y-\pi<\theta_v<\theta_y$．
+$\chi(v,z)=c>0$ から $\theta_v>\theta_z$．
+次に $E_3=T_{E_2}^{-1}V[1]$ は
+$w=x-Ay+cz$ を表し，同様に $\theta_z-\pi<\theta_w<\theta_z$ である．
+ここで
+\[
+ \chi(y,w)=B'c-A>0,\qquad
+ \chi(x,w)=cD-A^2=(B')^2-C>0 .
+\]
+$\theta_x-\theta_w<2\pi$ なので最後の不等式はこの幅が $\pi$ 未満であることを示す．
+次の三項で数値は $(A,B',c)\mapsto(B',c,A)$ と巡回し，同じ操作を繰り返せる．
+
+格子上の写像 $\tau_x(h)=h-\chi(x,h)x$ を用いる．
+$w=\tau_z^{-1}\tau_y^{-1}x$ だから
+$\tau_y\tau_z\tau_w=\tau_x\tau_y\tau_z$ である．
+従って $T=\tau_{e_0}\tau_{e_1}\tau_{e_2}$ は添字を進めても一定である．
+$H_1$ 上で $M=T^{-1}$ と書くと $e_{i+3}=Me_i$ であり， $\det M=1$ で，
+三つの写像 $h\mapsto h-\chi(e_j,h)e_j$ の積のトレースを展開して
+\[
+ \operatorname{tr} M
+ =2-A^2-(B')^2-D^2+AB'D=2-C .
+\]
+$i\ge0$ と $r=0,1,2$ を固定する．
+$u_n=\chi(e_i,e_{i+3n+r})$ は
+$u_{n+2}=(2-C)u_{n+1}-u_n$ を満たす．
+$r=0$ なら $u_0=0,u_1>0$．$r=1,2$ では $u_0>0$，
+漸化式で一段戻った値は $u_{-1}=\chi(e_{i+3},e_{i+r})<0$ だから，いずれも
+$3n+r>0$ で $u_n>0$ となる．
+各角度差は一歩で $\pi$ 未満しか増えず，初めて $\pi$ 以上になる時には
+$\chi$ が正になれない．よって全ての前向きの差が $\pi$ 未満である．
+
+\end{proof}
+
+\begin{proof}[定理\ref{thm:torus}の正則性の証明]
+補題\ref{lem:cut} の三つ組に，$A=b,B'=a$ として補題\ref{lem:angle} を適用する．
+この三つ組の有向部分圏の代数を $A_0$ と書く．三つの射影対象を
+$D_0,D_1,D_2$ とする規約で右加群を使う．
+前向きの射が次数零に集中し，単位を除く三連鎖がないので通常の代数を使える．
+関係 \eqref{eq:cut} により $A_0$ は切断代数の反対代数である．
+関係は独立で重なりを持たず，大域次元は高々 $2$ である
+（第\ref{sec:dynamics}節の単純加群の分解も参照）．
+
+\cite[Theorem 5, (21)--(22), (29)--(32)]{OU} の議論を，
+局所系がある場合に必要な範囲で詳述する．
+三対象の充満部分圏の狭義単位的極小模型を $\mathcal E$ とし，
+有向部分 $A_0\to\mathcal E$ によるスカラー拡大を $J$ とする．
+$A_0$ 双加群として
+\begin{equation}\label{eq:quot}
+ \mathcal E/A_0\simeq A_0^\vee[-1].
+\end{equation}
+実際，商の台は逆向きの射と対角の次数一で，いずれも次数一に集中する．
+高次双加群演算は次数から零である．ここで積はコホモロジー圏での結合的な合成である．通常の左右作用は補題\ref{lem:two}の
+トレースにより双対作用に対応する．例えば前向きの射 $f$ と
+その逆向きの射 $g$ に対して $\operatorname{tr}(gf)=\operatorname{tr}(fg)$
+であり，三対象にまたがる場合も結合律で二つの射にまとめればよい．
+
+$\mathbb S$ を $\operatorname{per}A_0$ の Serre 関手とし，
+例外列を $D_{i+3}=\mathbb S^{-1}D_i[2]$ で延長する．
+連続する三項は充満例外列である．\eqref{eq:quot} と随伴性から
+\begin{equation}\label{eq:ou}
+ \operatorname{RHom}(D_i,D_{j-3})\longrightarrow
+ \operatorname{RHom}(D_i,D_j)\longrightarrow
+ \operatorname{RHom}(JD_i,JD_j)\longrightarrow
+ \operatorname{RHom}(D_i,D_{j-3})[1]
+\end{equation}
+を得る．ここで $D_{j-3}=\mathbb S D_j[-2]$ を用いた．
+特に $1\le j-i<3$ では左端は半直交性で零である．
+
+$JD_i=E_i$ が $i\ge0$ で成立することを確認する．
+先頭の $D_i$ を残り二項の右へ送るには，順に
+$X\mapsto\operatorname{Cone}(X\to\operatorname{RHom}(X,Y)^\vee\otimes Y)$
+を施す．二回の結果は $D_{i+3}$ である（\cite[(8)--(9)]{OU} の逆操作）．
+最初の余評価に使う射複体は上の短距離の同型で保たれる．
+二回目についても，最初の錐から第三項への射複体を計算すれば，
+元の三項の前向きの射複体が保たれることから同じ結論を得る．
+従って $J$ はこの二操作を補題\ref{lem:angle} の二つの操作に移す．
+この証明では局所系付き圏全体についての生成定理を仮定していない．
+
+\eqref{eq:ou} で $j-i=3$ なら左端は $k$ である．
+従って距離についての帰納法と補題\ref{lem:angle}により
+前向きの例外 helix も非零次数の射を持たない．
+$\mathbb S^{-1}[2]$ が添字を $3$ 進めるので
+$\Pi_3(A_0)$ の正のテンソル次数の各項は次数零に集中する．
+テンソル次数零は $A_0$ である．
+\cite[Theorem 6.10, deformation parameter $0$]{Keller} により，
+この導来テンソル代数は関係を逆向きの矢で閉じた Ginzburg dg 代数と擬同型である．
+\eqref{eq:cut} で同定した関係を閉じると，$W$ の全矢を逆にしたポテンシャルを得る．
+反転は正則性を保存する（\cite[補題2.4]{TG}）．任意の体については
+代数閉包への忠実平坦な係数拡大で結論が従う．
+\end{proof}
